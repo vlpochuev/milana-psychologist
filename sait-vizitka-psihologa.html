@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анна Иванова — психолог, консультации онлайн и в Санкт-Петербурге</title>
+<meta name="description" content="Психолог Анна Иванова: индивидуальные консультации, работа с тревогой, выгоранием и отношениями. Онлайн и очно. Первая консультация со скидкой.">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --accent: #7a9e7e;
+    --accent-dark: #5c7f60;
+    --text: #33383d;
+    --muted: #6b7178;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', 'PT Serif', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: 'Georgia', serif; font-weight: normal; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* Шапка */
+  header {
+    padding: 18px 0;
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 247, 242, .92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #eee5d8;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-size: 20px; letter-spacing: .5px; }
+  .logo span { color: var(--accent); }
+  nav a {
+    text-decoration: none; color: var(--text); margin-left: 22px; font-size: 15px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  nav a:hover { color: var(--accent-dark); }
+  @media (max-width: 640px) { nav a { margin-left: 12px; font-size: 13px; } }
+
+  /* Герой */
+  .hero {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 40px;
+    padding: 70px 0 60px;
+  }
+  .hero-text { flex: 1 1 420px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; margin-bottom: 18px; }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 480px; margin-bottom: 28px; }
+  .btn {
+    display: inline-block; padding: 14px 30px; border-radius: 40px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 16px;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn-outline {
+    background: transparent; color: var(--accent-dark);
+    border: 1.5px solid var(--accent); margin-left: 12px;
+  }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+  .hero-photo {
+    flex: 1 1 320px; min-height: 380px;
+    border-radius: 50% 50% 40% 40% / 45% 45% 35% 35%;
+    background: linear-gradient(160deg, #cfe0d0, #9dbfa2);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 17px; text-align: center; padding: 30px;
+  }
+  @media (max-width: 860px) { .hero { padding: 40px 0; } .hero-photo { display: none; } }
+
+  /* Секции */
+  section { padding: 60px 0; }
+  section h2 { font-size: clamp(26px, 3.5vw, 36px); margin-bottom: 30px; }
+  .tag {
+    display: inline-block; font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent-dark); margin-bottom: 10px;
+  }
+
+  .about p { max-width: 640px; font-size: 17px; margin-bottom: 14px; }
+  .about .facts { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 26px; }
+  .fact b { font-size: 28px; color: var(--accent-dark); display: block; }
+  .fact small { color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 28px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.05);
+  }
+  .card h3 { margin-bottom: 10px; font-size: 20px; }
+  .card p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  .card .price { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 600; color: var(--accent-dark); }
+
+  .quote {
+    background: #fff; border-left: 4px solid var(--accent);
+    border-radius: var(--radius); padding: 26px 30px; margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.04); max-width: 720px;
+  }
+  .quote small { color: var(--muted); display: block; margin-top: 10px; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+  .contact-item { background: var(--card); border-radius: var(--radius); padding: 22px; }
+  .contact-item b { display: block; margin-bottom: 6px; }
+  .contact-item a { color: var(--accent-dark); text-decoration: none; }
+
+  form { display: grid; gap: 12px; max-width: 460px; margin-top: 20px; }
+  input, textarea {
+    padding: 13px 16px; border: 1px solid #ddd3c4; border-radius: 12px;
+    font-size: 15px; font-family: inherit; background: #fff;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+  footer {
+    padding: 30px 0; text-align: center; color: var(--muted); font-size: 14px;
+    border-top: 1px solid #eee5d8; margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Анна <span>Иванова</span> · психолог</div>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="tag">Психолог · КПТ · 10 лет практики</span>
+      <h1>Пространство, где вас слышат</h1>
+      <p class="lead">Помогаю справляться с тревогой, выгоранием и сложностями в отношениях. Бережно, конфиденциально и по делу.</p>
+      <a class="btn" href="#contact">Записаться на консультацию</a>
+      <a class="btn btn-outline" href="#services">Услуги и цены</a>
+    </div>
+    <div class="hero-photo">Здесь будет ваше фото<br>(замените блок на &lt;img&gt;)</div>
+  </div>
+
+  <section id="about" class="about">
+    <span class="tag">Обо мне</span>
+    <h2>Здравствуйте, я Анна</h2>
+    <p>Я практикующий психолог, работаю в когнитивно-поведенческом подходе (КПТ). Более 10 лет помогаю взрослым возвращать спокойствие, опору и ясность в жизни.</p>
+    <p>На консультациях мы не «ищем виноватых» — мы вместе разбираем, что происходит, находим закономерности и вырабатываем шаги, которые реально работают.</p>
+    <div class="facts">
+      <div class="fact"><b>10+</b><small>лет практики</small></div>
+      <div class="fact"><b>1500+</b><small>консультаций</small></div>
+      <div class="fact"><b>МГУ</b><small>факультет психологии</small></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <span class="tag">Услуги</span>
+    <h2>С чем я работаю</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Тревога и стресс</h3>
+        <p>Постоянное напряжение, панические мысли, невозможность «выключить голову». Учимся возвращать контроль.</p>
+        <span class="price">от 4 000 ₽ / 60 мин</span>
+      </div>
+      <div class="card">
+        <h3>Выгорание</h3>
+        <p>Нет сил и желания даже от любимых дел. Восстанавливаем ресурс и пересматриваем ритм жизни.</p>
+        <span class="price">от 4 000 ₽ / 60 мин</span>
+      </div>
+      <div class="card">
+        <h3>Отношения</h3>
+        <p>Трудности в общении с близкими, повторяющиеся сценарии, границы и самооценка.</p>
+        <span class="price">от 4 000 ₽ / 60 мин</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <span class="tag">Отзывы</span>
+    <h2>Что говорят клиенты</h2>
+    <div class="quote">«После трёх месяцев работы с Анной я впервые за годы перестал просыпаться с тревогой. Мягко, но очень по делу.»<small>— Михаил, 34 года</small></div>
+    <div class="quote">«Анна помогла мне выйти из затяжного выгорания. Тёплый, спокойный человек, с которым безопасно.»<small>— Екатерина, 28 лет</small></div>
+  </section>
+
+  <section id="contact">
+    <span class="tag">Контакты</span>
+    <h2>Записаться на консультацию</h2>
+    <p>Напишите мне — отвечу в течение дня. Первая встреча: знакомство и определение запроса.</p>
+    <div class="contact-grid">
+      <div class="contact-item"><b>Телефон / Telegram</b><a href="tel:+79000000000">+7 (900) 000-00-00</a></div>
+      <div class="contact-item"><b>E-mail</b><a href="mailto:anna@example.com">anna@example.com</a></div>
+      <div class="contact-item"><b>Формат</b>Онлайн (Zoom, Telegram) и очно в Санкт-Петербурге</div>
+    </div>
+    <form onsubmit="event.preventDefault(); this.innerHTML='<b>Спасибо! Я свяжусь с вами в ближайшее время.</b>';">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="Телефон или e-mail" required>
+      <textarea placeholder="Кратко о вашем запросе (необязательно)" rows="3"></textarea>
+      <button class="btn" type="submit" style="border:none;cursor:pointer;width:fit-content;">Отправить заявку</button>
+    </form>
+  </section>
+</div>
+
+<footer>© 2026 Анна Иванова · Психолог · Конфиденциальность гарантируется</footer>
+
+</body>
+</html>
